@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  loyalty_api:
+    build:
+      context: ../../bots/loyalty_api
+      dockerfile: Dockerfile
+    container_name: loyalty_api
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    networks:
+      - backend
+
+networks:
+  backend:
+    external: true
